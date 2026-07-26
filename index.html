@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>个人简历 | 你的姓名</title>
+  <title>个人简历 | 何佳锦</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -20,11 +20,8 @@
       --border: rgba(255, 255, 255, 0.06);
       --border-hover: rgba(0, 212, 170, 0.3);
     }
-
     * { margin: 0; padding: 0; box-sizing: border-box; }
-
     html { scroll-behavior: smooth; }
-
     body {
       font-family: 'Space Grotesk', system-ui, sans-serif;
       background: var(--bg);
@@ -33,43 +30,18 @@
       font-size: 16px;
       overflow-x: hidden;
     }
-
-    /* --- Particle Canvas --- */
-    #particles {
-      position: fixed;
-      top: 0; left: 0;
-      width: 100%; height: 100%;
-      z-index: 0;
-      pointer-events: none;
-    }
-
+    #particles { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
     a { color: var(--accent); text-decoration: none; transition: all 0.2s ease-out; }
     a:hover { opacity: 0.85; text-shadow: 0 0 8px var(--accent-glow); }
     a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
-
-    .skip-link {
-      position: absolute; left: -9999px; top: 0;
-      background: var(--accent); color: var(--bg);
-      padding: 8px 16px; z-index: 9999; font-weight: 600; font-size: 14px;
-    }
+    .skip-link { position: absolute; left: -9999px; top: 0; background: var(--accent); color: var(--bg); padding: 8px 16px; z-index: 9999; font-weight: 600; font-size: 14px; }
     .skip-link:focus { left: 16px; }
+    .container { max-width: 72rem; margin: 0 auto; padding: 0 2rem; position: relative; z-index: 1; }
 
-    .container {
-      max-width: 72rem;
-      margin: 0 auto;
-      padding: 0 2rem;
-      position: relative;
-      z-index: 1;
-    }
-
-    /* --- Navbar --- */
+    /* Navbar */
     nav {
-      position: fixed;
-      top: 0; left: 0; right: 0;
-      z-index: 100;
-      padding: 1rem 0;
-      transition: all 0.3s ease-out;
-      backdrop-filter: blur(0px);
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      padding: 1rem 0; transition: all 0.3s ease-out; backdrop-filter: blur(0px);
     }
     nav.scrolled {
       background: rgba(10, 10, 15, 0.85);
@@ -77,413 +49,178 @@
       border-bottom: 1px solid var(--border);
       padding: 0.75rem 0;
     }
-    .nav-inner {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
+    .nav-inner { display: flex; justify-content: space-between; align-items: center; }
     .nav-brand {
-      font-weight: 700;
-      font-size: 1.1rem;
-      letter-spacing: -0.02em;
-      color: var(--fg);
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
+      font-weight: 700; font-size: 1.1rem; letter-spacing: -0.02em; color: var(--fg);
+      display: flex; align-items: center; gap: 0.5rem;
     }
     .nav-brand .dot {
-      display: inline-block;
-      width: 8px; height: 8px;
-      border-radius: 50%;
-      background: var(--accent);
-      box-shadow: 0 0 8px var(--accent-glow);
+      display: inline-block; width: 8px; height: 8px; border-radius: 50%;
+      background: var(--accent); box-shadow: 0 0 8px var(--accent-glow);
       animation: pulse 2s ease-in-out infinite;
     }
-    @keyframes pulse {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.6; transform: scale(0.85); }
-    }
+    @keyframes pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.6; transform: scale(0.85); } }
     .nav-links { display: flex; gap: 2rem; list-style: none; }
-    .nav-links a {
-      color: var(--muted);
-      font-size: 0.9rem;
-      font-weight: 500;
-      position: relative;
-      padding-bottom: 2px;
-    }
+    .nav-links a { color: var(--muted); font-size: 0.9rem; font-weight: 500; position: relative; padding-bottom: 2px; }
     .nav-links a::after {
-      content: '';
-      position: absolute;
-      bottom: 0; left: 0;
-      width: 0; height: 1px;
-      background: var(--accent);
-      transition: width 0.3s ease-out;
+      content: ''; position: absolute; bottom: 0; left: 0; width: 0; height: 1px;
+      background: var(--accent); transition: width 0.3s ease-out;
     }
-    .nav-links a.active, .nav-links a:hover {
-      color: var(--fg);
-    }
-    .nav-links a.active::after, .nav-links a:hover::after {
-      width: 100%;
-    }
+    .nav-links a.active, .nav-links a:hover { color: var(--fg); }
+    .nav-links a.active::after, .nav-links a:hover::after { width: 100%; }
 
-    /* --- Hero --- */
-    .hero {
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      padding-top: 4rem;
-      position: relative;
-    }
-    .hero-inner {
-      display: grid;
-      grid-template-columns: 1fr auto;
-      gap: 4rem;
-      align-items: center;
-      width: 100%;
-    }
+    /* Hero */
+    .hero { min-height: 100vh; display: flex; align-items: center; padding-top: 4rem; position: relative; }
+    .hero-inner { display: grid; grid-template-columns: 1fr auto; gap: 4rem; align-items: center; width: 100%; }
     .hero-greeting {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.9rem;
-      color: var(--accent);
-      margin-bottom: 1rem;
-      opacity: 0;
-      animation: fadeInUp 0.6s 0.3s ease-out forwards;
+      font-family: 'JetBrains Mono', monospace; font-size: 0.9rem; color: var(--accent);
+      margin-bottom: 1rem; opacity: 0; animation: fadeInUp 0.6s 0.3s ease-out forwards;
     }
     .hero-title {
-      font-size: clamp(2.5rem, 6vw, 4.5rem);
-      font-weight: 700;
-      line-height: 1.1;
-      letter-spacing: -0.03em;
-      margin-bottom: 1.5rem;
+      font-size: clamp(2.5rem, 6vw, 4.5rem); font-weight: 700; line-height: 1.1;
+      letter-spacing: -0.03em; margin-bottom: 1.5rem;
       background: linear-gradient(135deg, var(--fg) 0%, var(--muted) 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
     }
+    .hero-edu {
+      font-size: 1rem; color: var(--muted); margin-bottom: 0.75rem;
+      display: flex; gap: 1rem; flex-wrap: wrap; opacity: 0; animation: fadeInUp 0.6s 0.5s ease-out forwards;
+    }
+    .hero-edu span { display: inline-flex; align-items: center; gap: 0.35rem; }
+    .hero-edu .label { color: var(--accent); font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; font-weight: 500; }
     .typewriter {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 1.1rem;
-      color: var(--muted);
-      margin-bottom: 2rem;
-      min-height: 1.7em;
-      opacity: 0;
-      animation: fadeInUp 0.6s 0.6s ease-out forwards;
+      font-family: 'JetBrains Mono', monospace; font-size: 1.1rem; color: var(--muted);
+      margin-bottom: 2rem; min-height: 1.7em; opacity: 0; animation: fadeInUp 0.6s 0.7s ease-out forwards;
     }
     .typewriter .cursor {
-      display: inline-block;
-      width: 2px;
-      height: 1.1em;
-      background: var(--accent);
-      margin-left: 2px;
-      vertical-align: text-bottom;
-      animation: blink 1s step-end infinite;
+      display: inline-block; width: 2px; height: 1.1em; background: var(--accent);
+      margin-left: 2px; vertical-align: text-bottom; animation: blink 1s step-end infinite;
     }
-    @keyframes blink {
-      50% { opacity: 0; }
-    }
-    .hero-cta {
-      display: flex;
-      gap: 1rem;
-      flex-wrap: wrap;
-      opacity: 0;
-      animation: fadeInUp 0.6s 0.9s ease-out forwards;
-    }
+    @keyframes blink { 50% { opacity: 0; } }
+    .hero-cta { display: flex; gap: 1rem; flex-wrap: wrap; opacity: 0; animation: fadeInUp 0.6s 1s ease-out forwards; }
 
-    /* --- Avatar with glow ring --- */
-    .avatar-wrap {
-      position: relative;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-    }
+    .avatar-wrap { position: relative; display: flex; justify-content: center; align-items: center; }
     .avatar-ring {
-      width: 12rem; height: 12rem;
-      border-radius: 50%;
-      border: 2px solid var(--accent);
+      width: 12rem; height: 12rem; border-radius: 50%; border: 2px solid var(--accent);
       box-shadow: 0 0 30px var(--accent-glow), inset 0 0 30px var(--accent-glow);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      animation: rotateGlow 8s linear infinite;
-      position: relative;
+      display: flex; align-items: center; justify-content: center;
+      animation: rotateGlow 8s linear infinite; position: relative;
     }
-    @keyframes rotateGlow {
-      0% { filter: hue-rotate(0deg); }
-      100% { filter: hue-rotate(360deg); }
-    }
+    @keyframes rotateGlow { 0% { filter: hue-rotate(0deg); } 100% { filter: hue-rotate(360deg); } }
     .avatar-ring::before {
-      content: '';
-      position: absolute;
-      width: 100%; height: 100%;
-      border-radius: 50%;
-      border: 2px dashed var(--accent2);
-      animation: spin 20s linear infinite;
-      opacity: 0.4;
+      content: ''; position: absolute; width: 100%; height: 100%; border-radius: 50%;
+      border: 2px dashed var(--accent2); animation: spin 20s linear infinite; opacity: 0.4;
     }
-    @keyframes spin {
-      to { transform: rotate(360deg); }
-    }
+    @keyframes spin { to { transform: rotate(360deg); } }
     .avatar-initials {
-      font-family: 'Space Grotesk', serif;
-      font-size: 2.5rem;
-      font-weight: 700;
-      color: var(--fg);
-      letter-spacing: 0.05em;
+      font-family: 'Space Grotesk', serif; font-size: 2.5rem; font-weight: 700;
+      color: var(--fg); letter-spacing: 0.05em;
     }
 
-    /* --- Buttons --- */
+    /* Buttons */
     .btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      padding: 0.75rem 1.5rem;
-      font-size: 0.9rem;
-      font-weight: 600;
-      border-radius: 8px;
-      border: none;
-      cursor: pointer;
-      transition: all 0.25s ease-out;
-      min-height: 44px;
-      font-family: inherit;
-      letter-spacing: 0.02em;
+      display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.75rem 1.5rem;
+      font-size: 0.9rem; font-weight: 600; border-radius: 8px; border: none; cursor: pointer;
+      transition: all 0.25s ease-out; min-height: 44px; font-family: inherit; letter-spacing: 0.02em;
     }
     .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-    .btn-primary {
-      background: var(--accent);
-      color: var(--bg);
-    }
-    .btn-primary:hover {
-      box-shadow: 0 0 20px var(--accent-glow);
-      transform: translateY(-2px);
-    }
-    .btn-secondary {
-      background: transparent;
-      color: var(--fg);
-      border: 1px solid var(--border-hover);
-    }
-    .btn-secondary:hover {
-      border-color: var(--accent);
-      background: rgba(0, 212, 170, 0.05);
-    }
+    .btn-primary { background: var(--accent); color: var(--bg); }
+    .btn-primary:hover { box-shadow: 0 0 20px var(--accent-glow); transform: translateY(-2px); }
+    .btn-secondary { background: transparent; color: var(--fg); border: 1px solid var(--border-hover); }
+    .btn-secondary:hover { border-color: var(--accent); background: rgba(0, 212, 170, 0.05); }
 
-    /* --- Section --- */
+    /* Section */
     section { padding: 6rem 0; }
     .section-title {
-      font-size: 0.8rem;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.15em;
-      color: var(--accent);
-      margin-bottom: 3rem;
-      position: relative;
-      padding-left: 3rem;
+      font-size: 0.8rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.15em;
+      color: var(--accent); margin-bottom: 3rem; position: relative; padding-left: 3rem;
       font-family: 'JetBrains Mono', monospace;
     }
-    .section-title::before {
-      content: '//';
-      position: absolute;
-      left: 0;
-      color: var(--accent2);
-      font-size: 0.9rem;
-    }
+    .section-title::before { content: '//'; position: absolute; left: 0; color: var(--accent2); font-size: 0.9rem; }
 
-    /* --- Cards with glow --- */
+    /* Experience Cards */
     .exp-grid { display: grid; gap: 1.5rem; }
-
     .exp-card {
-      position: relative;
-      display: grid;
-      grid-template-columns: 14rem 1fr;
-      gap: 2rem;
-      padding: 2rem;
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      transition: all 0.35s ease-out;
-      overflow: hidden;
+      position: relative; display: grid; grid-template-columns: 14rem 1fr; gap: 2rem;
+      padding: 2rem; background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: 12px; transition: all 0.35s ease-out; overflow: hidden;
     }
     .exp-card::before {
-      content: '';
-      position: absolute;
-      inset: -1px;
-      border-radius: 12px;
-      padding: 1px;
+      content: ''; position: absolute; inset: -1px; border-radius: 12px; padding: 1px;
       background: linear-gradient(135deg, transparent 40%, var(--accent) 100%);
       -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
       mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-      -webkit-mask-composite: xor;
-      mask-composite: exclude;
-      opacity: 0;
-      transition: opacity 0.35s ease-out;
+      -webkit-mask-composite: xor; mask-composite: exclude; opacity: 0; transition: opacity 0.35s ease-out;
     }
     .exp-card:hover::before { opacity: 1; }
-    .exp-card:hover {
-      border-color: var(--border-hover);
-      background: rgba(0, 212, 170, 0.02);
-      transform: translateY(-3px);
-    }
-    .exp-date {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.8rem;
-      color: var(--muted);
-      padding-top: 0.15rem;
-    }
+    .exp-card:hover { border-color: var(--border-hover); background: rgba(0, 212, 170, 0.02); transform: translateY(-3px); }
+    .exp-date { font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; color: var(--muted); padding-top: 0.15rem; }
     .exp-header h3 { font-size: 1.15rem; font-weight: 600; margin-bottom: 0.25rem; }
     .exp-company { color: var(--accent2); font-weight: 500; font-size: 0.9rem; }
     .exp-desc { color: var(--muted); font-size: 0.9rem; margin-top: 0.75rem; max-width: 32rem; }
     .exp-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1rem; }
-
-    /* --- Badge --- */
     .badge {
-      display: inline-block;
-      padding: 0.25rem 0.75rem;
-      font-size: 0.72rem;
-      font-weight: 500;
-      border-radius: 999px;
-      background: rgba(0, 212, 170, 0.08);
-      color: var(--accent);
-      font-family: 'JetBrains Mono', monospace;
-      letter-spacing: 0.03em;
-      border: 1px solid rgba(0, 212, 170, 0.15);
+      display: inline-block; padding: 0.25rem 0.75rem; font-size: 0.72rem; font-weight: 500;
+      border-radius: 999px; background: rgba(0, 212, 170, 0.08); color: var(--accent);
+      font-family: 'JetBrains Mono', monospace; letter-spacing: 0.03em; border: 1px solid rgba(0, 212, 170, 0.15);
     }
 
-    /* --- Skills with progress bars --- */
+    /* Skills */
     .skills-grid { display: grid; gap: 1.5rem; }
     .skill-item {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 1.5rem 2rem;
-      transition: all 0.3s ease-out;
+      background: var(--bg-card); border: 1px solid var(--border); border-radius: 10px;
+      padding: 1.5rem 2rem; transition: all 0.3s ease-out;
     }
-    .skill-item:hover {
-      border-color: var(--border-hover);
-      transform: translateX(4px);
-    }
-    .skill-name {
-      font-weight: 600;
-      font-size: 0.95rem;
-      margin-bottom: 0.75rem;
-      display: flex;
-      justify-content: space-between;
-    }
-    .skill-percent {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.8rem;
-      color: var(--accent);
-    }
-    .skill-bar {
-      height: 4px;
-      background: rgba(255, 255, 255, 0.05);
-      border-radius: 999px;
-      overflow: hidden;
-    }
-    .skill-fill {
-      height: 100%;
-      border-radius: 999px;
-      background: linear-gradient(90deg, var(--accent), var(--accent2));
-      width: 0%;
-      transition: width 1.2s cubic-bezier(0.23, 1, 0.32, 1);
-    }
+    .skill-item:hover { border-color: var(--border-hover); transform: translateX(4px); }
+    .skill-name { font-weight: 600; font-size: 0.95rem; margin-bottom: 0.75rem; display: flex; justify-content: space-between; }
+    .skill-percent { font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; color: var(--accent); }
+    .skill-bar { height: 4px; background: rgba(255, 255, 255, 0.05); border-radius: 999px; overflow: hidden; }
+    .skill-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--accent), var(--accent2)); width: 0%; transition: width 1.2s cubic-bezier(0.23, 1, 0.32, 1); }
 
-    /* --- Projects --- */
+    /* Projects */
     .project-list { display: grid; gap: 2rem; }
     .project-item {
-      display: grid;
-      grid-template-columns: 1fr 14rem;
-      gap: 2rem;
-      padding: 2rem;
-      padding-bottom: 2rem;
-      border-bottom: 1px solid var(--border);
-      transition: all 0.3s ease-out;
+      display: grid; grid-template-columns: 1fr 14rem; gap: 2rem; padding: 2rem; padding-bottom: 2rem;
+      border-bottom: 1px solid var(--border); transition: all 0.3s ease-out;
     }
-    .project-item:hover {
-      padding-left: 2.5rem;
-      border-bottom-color: var(--accent);
-    }
+    .project-item:hover { padding-left: 2.5rem; border-bottom-color: var(--accent); }
     .project-item:last-child { border-bottom: none; padding-bottom: 0; }
-    .project-item h3 {
-      font-size: 1.15rem;
-      font-weight: 600;
-      margin-bottom: 0.5rem;
-      transition: color 0.2s;
-    }
+    .project-item h3 { font-size: 1.15rem; font-weight: 600; margin-bottom: 0.5rem; transition: color 0.2s; }
     .project-item:hover h3 { color: var(--accent); }
     .project-item p { color: var(--muted); font-size: 0.9rem; max-width: 32rem; }
     .project-meta {
-      text-align: right;
-      font-size: 0.85rem;
-      color: var(--muted);
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
+      text-align: right; font-size: 0.85rem; color: var(--muted);
+      display: flex; flex-direction: column; justify-content: center;
     }
-    .project-stars {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 1rem;
-      font-weight: 600;
-      color: var(--accent);
-      margin-bottom: 0.35rem;
-    }
+    .project-stars { font-family: 'JetBrains Mono', monospace; font-size: 1rem; font-weight: 600; color: var(--accent); margin-bottom: 0.35rem; }
 
-    /* --- Contact --- */
-    .contact-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
-      gap: 1.5rem;
-    }
+    /* Contact */
+    .contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 1.5rem; }
     .contact-card {
-      padding: 1.5rem 2rem;
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      transition: all 0.3s ease-out;
+      padding: 1.5rem 2rem; background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: 10px; transition: all 0.3s ease-out; display: block;
     }
-    .contact-card:hover {
-      border-color: var(--border-hover);
-      background: rgba(0, 212, 170, 0.03);
-      transform: translateY(-3px);
-    }
+    .contact-card:hover { border-color: var(--border-hover); background: rgba(0, 212, 170, 0.03); transform: translateY(-3px); }
     .contact-card h4 {
-      font-size: 0.8rem;
-      font-family: 'JetBrains Mono', monospace;
-      color: var(--muted);
-      font-weight: 500;
-      margin-bottom: 0.75rem;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
+      font-size: 0.8rem; font-family: 'JetBrains Mono', monospace; color: var(--muted);
+      font-weight: 500; margin-bottom: 0.75rem; text-transform: uppercase; letter-spacing: 0.1em;
     }
-    .contact-card a { font-weight: 600; font-size: 0.95rem; }
+    .contact-card span { font-weight: 600; font-size: 0.95rem; }
+    .contact-icon { font-size: 1.5rem; margin-bottom: 0.75rem; display: block; }
 
-    /* --- Footer --- */
-    footer {
-      border-top: 1px solid var(--border);
-      padding: 2rem 0;
-      font-size: 0.8rem;
-      color: var(--muted);
-      text-align: center;
-      font-family: 'JetBrains Mono', monospace;
-    }
+    /* Footer */
+    footer { border-top: 1px solid var(--border); padding: 2rem 0; font-size: 0.8rem; color: var(--muted); text-align: center; font-family: 'JetBrains Mono', monospace; }
 
-    /* --- Animations --- */
-    @keyframes fadeInUp {
-      from { opacity: 0; transform: translateY(24px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-    .reveal {
-      opacity: 0;
-      transform: translateY(30px);
-      transition: all 0.7s cubic-bezier(0.23, 1, 0.32, 1);
-    }
-    .reveal.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
+    /* Animations */
+    @keyframes fadeInUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+    .reveal { opacity: 0; transform: translateY(30px); transition: all 0.7s cubic-bezier(0.23, 1, 0.32, 1); }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
 
-    /* --- Responsive --- */
+    /* Responsive */
     @media (max-width: 48rem) {
       .hero-inner { grid-template-columns: 1fr; text-align: center; }
       .hero-cta { justify-content: center; }
+      .hero-edu { justify-content: center; }
       .avatar-wrap { margin-bottom: 2rem; }
       .exp-card { grid-template-columns: 1fr; gap: 0.5rem; }
       .project-item { grid-template-columns: 1fr; }
@@ -495,12 +232,12 @@
 </head>
 <body>
   <canvas id="particles"></canvas>
-  <a class="skip-link" href="#main">Skip to main content</a>
+  <a class="skip-link" href="#main">跳过导航，直达内容</a>
 
   <!-- Navigation -->
-  <nav id="navbar" aria-label="Main navigation">
+  <nav id="navbar" aria-label="主导航">
     <div class="container nav-inner">
-      <span class="nav-brand"><span class="dot" aria-hidden="true"></span>你的姓名</span>
+      <span class="nav-brand"><span class="dot" aria-hidden="true"></span>何佳锦</span>
       <ul class="nav-links">
         <li><a href="#about" class="active">关于</a></li>
         <li><a href="#experience">经历</a></li>
@@ -517,18 +254,21 @@
       <div class="hero-inner">
         <div>
           <p class="hero-greeting">// 你好世界 — 欢迎来到我的个人主页</p>
-          <h1 class="hero-title">构建数字<br>产品体验</h1>
-          <div class="typewriter">
-            <span id="typed-text"></span><span class="cursor"></span>
+          <h1 class="hero-title">构建数字<br>创意产品</h1>
+          <div class="hero-edu">
+            <span><span class="label">院校：</span>顺德职业技术大学</span>
+            <span><span class="label">专业：</span>计算机应用技术</span>
+            <span><span class="label">所在地：</span>广东顺德</span>
           </div>
+          <div class="typewriter"><span id="typed-text"></span><span class="cursor"></span></div>
           <div class="hero-cta">
-            <a href="#contact" class="btn btn-primary">Say hello →</a>
-            <a href="#experience" class="btn btn-secondary">View work</a>
+            <a href="#contact" class="btn btn-primary">联系我 →</a>
+            <a href="#experience" class="btn btn-secondary">查看项目</a>
           </div>
         </div>
         <div class="avatar-wrap">
           <div class="avatar-ring">
-            <span class="avatar-initials" aria-hidden="true">YN</span>
+            <span class="avatar-initials" aria-hidden="true">JJ</span>
           </div>
         </div>
       </div>
@@ -539,37 +279,37 @@
       <h2 class="section-title reveal">工作经历</h2>
       <div class="exp-grid">
         <article class="exp-card reveal">
-          <time class="exp-date">2024 — Present</time>
+          <time class="exp-date">2022 — 至今</time>
           <div>
             <div class="exp-header">
-              <h3>高级前端工程师</h3>
-              <span class="exp-company">TechCorp Inc.</span>
+              <h3>在校实践 · AI智能体应用开发</h3>
+              <span class="exp-company">顺德职业技术大学</span>
             </div>
             <p class="exp-desc">
-              主导核心产品的界面重构与设计系统从零搭建，将团队开发效率提升 40%。推动全产品线通过 WCAG AA 无障碍标准认证。
+              专注于AI智能体框架的设计与落地，使用 LangChain、AutoGen 等工具搭建多智能体协作系统。探索大语言模型在垂直场景的应用，包括智能客服、自动化工作流与内容生成管线。参与校内技术社区运营，定期分享 AIGC 与游戏开发实战经验。
             </p>
             <div class="exp-tags">
-              <span class="badge">React</span>
-              <span class="badge">TypeScript</span>
-              <span class="badge">Tailwind</span>
+              <span class="badge">LangChain</span>
+              <span class="badge">LLM</span>
+              <span class="badge">Prompt Engineering</span>
             </div>
           </div>
         </article>
 
         <article class="exp-card reveal">
-          <time class="exp-date">2021 — 2024</time>
+          <time class="exp-date">2024 — 2025</time>
           <div>
             <div class="exp-header">
-              <h3>前端开发工程师</h3>
-              <span class="exp-company">WebStudio Co.</span>
+              <h3>竞赛项目 · AIGC 视觉设计与游戏开发</h3>
+              <span class="exp-company">校内外技术赛事</span>
             </div>
             <p class="exp-desc">
-              为企事业单位构建数据可视化仪表盘。制定移动端响应式方案，覆盖 iOS 与 Android 主流设备。
+              带队参加多个技术类竞赛，涵盖 AIGC 图像生成应用开发及独立游戏制作方向。使用 Midjourney / Stable Diffusion 进行视觉资产生成流程优化，结合 Three.js 和 Phaser 完成可交互体验demo。在项目中担任前端与技术统筹角色。
             </p>
             <div class="exp-tags">
-              <span class="badge">Vue.js</span>
-              <span class="badge">D3.js</span>
-              <span class="badge">SASS</span>
+              <span class="badge">Stable Diffusion</span>
+              <span class="badge">Three.js</span>
+              <span class="badge">Phaser</span>
             </div>
           </div>
         </article>
@@ -582,22 +322,32 @@
       <div class="project-list">
         <article class="project-item reveal">
           <div>
-            <h3>Design Collaboration Platform</h3>
-            <p>实时协作工具，支持 Figma 插件集成、组件库同步与自动化设计稿转代码流程。服务超过 5000 名活跃用户。</p>
+            <h3>🤖 智能体对话引擎</h3>
+            <p>基于 LLM 的多轮对话智能体平台，支持知识库检索增强(RAG)、插件调用与记忆管理。集成自定义 Agent 工作流，实现自动化任务执行与多模态输出。前端采用 React + WebSocket 实时流式渲染。</p>
           </div>
           <div class="project-meta">
-            <div class="project-stars">&#9733; 1.2k</div>
-            <span>React · Node · WebSocket</span>
+            <div class="project-stars">类型：AI 智能体</div>
+            <span>React · LangChain · RAG · WebSocket</span>
           </div>
         </article>
         <article class="project-item reveal">
           <div>
-            <h3>Open Source Component Library</h3>
-            <p>30+ 生产级 React 组件，内置暗色主题、无障碍支持和完整的 TypeScript 类型定义。被 200+ 项目采用。</p>
+            <h3>🎨 AIGC 视觉生成工作台</h3>
+            <p>面向设计师的一站式 AI 图像生成平台，整合 Text-to-Image、ControlNet 风格控制与批量后处理管线。内置模板系统支持海报、头像、社交媒体图等场景化生成，输出质量直接满足商用需求。</p>
           </div>
           <div class="project-meta">
-            <div class="project-stars">&#9733; 860</div>
-            <span>TypeScript · Storybook · Vitest</span>
+            <div class="project-stars">类型：AIGC 应用</div>
+            <span>Stable Diffusion · Gradio · Python · Tailwind</span>
+          </div>
+        </article>
+        <article class="project-item reveal">
+          <div>
+            <h3>🎮 像素冒险小游戏的实现</h3>
+            <p>基于 Phaser 3 的 2D 横版冒险游戏，包含完整的关卡设计、角色动画系统和战斗机制。使用 TypeScript 编写逻辑层，美术资源全部通过 AIGC 工具链生成，验证了 AI 辅助游戏开发的可行性。</p>
+          </div>
+          <div class="project-meta">
+            <div class="project-stars">类型：游戏开发</div>
+            <span>Phaser 3 · TypeScript · AI Assets · FMOD</span>
           </div>
         </article>
       </div>
@@ -606,41 +356,30 @@
     <!-- Skills -->
     <section id="skills">
       <h2 class="section-title reveal">技术能力</h2>
-      <div class="skills-grid">
-        <div class="skill-item reveal" data-skill="95">
-          <div class="skill-name">
-            <span>React / Next.js</span>
-            <span class="skill-percent">95%</span>
-          </div>
-          <div class="skill-bar"><div class="skill-fill"></div></div>
+      <div style="margin-bottom:2rem;">
+        <h3 style="font-size:0.95rem;font-weight:600;color:var(--accent);margin-bottom:1rem;font-family:'JetBrains Mono',monospace;">◆ Web 前端</h3>
+        <div class="skills-grid" style="grid-template-columns:repeat(auto-fill,minmax(14rem,1fr));">
+          <div class="skill-item reveal" data-skill="90"><div class="skill-name"><span>React / Next.js</span><span class="skill-percent">90%</span></div><div class="skill-bar"><div class="skill-fill"></div></div></div>
+          <div class="skill-item reveal" data-skill="85"><div class="skill-name"><span>TypeScript</span><span class="skill-percent">85%</span></div><div class="skill-bar"><div class="skill-fill"></div></div></div>
+          <div class="skill-item reveal" data-skill="85"><div class="skill-name"><span>CSS / Tailwind / 动效</span><span class="skill-percent">85%</span></div><div class="skill-bar"><div class="skill-fill"></div></div></div>
+          <div class="skill-item reveal" data-skill="80"><div class="skill-name"><span>HTML / Web 标准</span><span class="skill-percent">80%</span></div><div class="skill-bar"><div class="skill-fill"></div></div></div>
         </div>
-        <div class="skill-item reveal" data-skill="90">
-          <div class="skill-name">
-            <span>TypeScript</span>
-            <span class="skill-percent">90%</span>
-          </div>
-          <div class="skill-bar"><div class="skill-fill"></div></div>
+      </div>
+      <div style="margin-bottom:2rem;">
+        <h3 style="font-size:0.95rem;font-weight:600;color:var(--accent2);margin-bottom:1rem;font-family:'JetBrains Mono',monospace;">◆ AIGC / 智能体技术</h3>
+        <div class="skills-grid" style="grid-template-columns:repeat(auto-fill,minmax(14rem,1fr));">
+          <div class="skill-item reveal" data-skill="88"><div class="skill-name"><span>LangChain / LLM 应用</span><span class="skill-percent">88%</span></div><div class="skill-bar"><div class="skill-fill"></div></div></div>
+          <div class="skill-item reveal" data-skill="82"><div class="skill-name"><span>Stable Diffusion / Midjourney</span><span class="skill-percent">82%</span></div><div class="skill-bar"><div class="skill-fill"></div></div></div>
+          <div class="skill-item reveal" data-skill="80"><div class="skill-name"><span>RAG 知识增强</span><span class="skill-percent">80%</span></div><div class="skill-bar"><div class="skill-fill"></div></div></div>
+          <div class="skill-item reveal" data-skill="78"><div class="skill-name"><span>Prompt Engineering</span><span class="skill-percent">78%</span></div><div class="skill-bar"><div class="skill-fill"></div></div></div>
         </div>
-        <div class="skill-item reveal" data-skill="85">
-          <div class="skill-name">
-            <span>CSS / Tailwind / 动效</span>
-            <span class="skill-percent">85%</span>
-          </div>
-          <div class="skill-bar"><div class="skill-fill"></div></div>
-        </div>
-        <div class="skill-item reveal" data-skill="80">
-          <div class="skill-name">
-            <span>Node.js / API 设计</span>
-            <span class="skill-percent">80%</span>
-          </div>
-          <div class="skill-bar"><div class="skill-fill"></div></div>
-        </div>
-        <div class="skill-item reveal" data-skill="75">
-          <div class="skill-name">
-            <span>数据可视化 (D3)</span>
-            <span class="skill-percent">75%</span>
-          </div>
-          <div class="skill-bar"><div class="skill-fill"></div></div>
+      </div>
+      <div>
+        <h3 style="font-size:0.95rem;font-weight:600;color:var(--accent);margin-bottom:1rem;font-family:'JetBrains Mono',monospace;">◆ 游戏开发</h3>
+        <div class="skills-grid" style="grid-template-columns:repeat(auto-fill,minmax(14rem,1fr));">
+          <div class="skill-item reveal" data-skill="75"><div class="skill-name"><span>Phaser 3</span><span class="skill-percent">75%</span></div><div class="skill-bar"><div class="skill-fill"></div></div></div>
+          <div class="skill-item reveal" data-skill="70"><div class="skill-name"><span>Three.js / WebGL</span><span class="skill-percent">70%</span></div><div class="skill-bar"><div class="skill-fill"></div></div></div>
+          <div class="skill-item reveal" data-skill="68"><div class="skill-name"><span>AIGC 美术资产管线</span><span class="skill-percent">68%</span></div><div class="skill-bar"><div class="skill-fill"></div></div></div>
         </div>
       </div>
     </section>
@@ -649,23 +388,26 @@
     <section id="contact">
       <h2 class="section-title reveal">联系我</h2>
       <div class="contact-grid">
-        <a class="contact-card reveal" href="mailto:hello@example.com">
-          <h4>邮箱</h4>
-          <span>hello@example.com</span>
-        </a>
-        <a class="contact-card reveal" href="https://github.com/yourname" target="_blank" rel="noopener noreferrer">
-          <h4>GitHub</h4>
-          <span>github.com/yourname</span>
-        </a>
-        <a class="contact-card reveal" href="#" target="_blank" rel="noopener noreferrer">
-          <h4>简历</h4>
-          <span>下载 PDF</span>
-        </a>
+        <div class="contact-card reveal">
+          <span class="contact-icon">📧</span>
+          <h4>QQ 邮箱</h4>
+          <a href="mailto:3036697016@qq.com"><span>3036697016@qq.com</span></a>
+        </div>
+        <div class="contact-card reveal">
+          <span class="contact-icon">💬</span>
+          <h4>微信</h4>
+          <span>Moonyoumetree</span>
+        </div>
+        <div class="contact-card reveal">
+          <span class="contact-icon">📄</span>
+          <h4>简历下载</h4>
+          <a href="#" target="_blank" rel="noopener noreferrer"><span>PDF 文件下载</span></a>
+        </div>
       </div>
     </section>
 
     <footer>
-      <p>// // 用心构建，用代码表达. © 2026 你的姓名.</p>
+      <p>// 用心构建，用代码表达。© 2026 何佳锦.</p>
     </footer>
   </div>
 
@@ -700,21 +442,20 @@
         this.y += this.vy;
         if (this.x < 0 || this.x > canvas.width) this.vx *= -1;
         if (this.y < 0 || this.y > canvas.height) this.vy *= -1;
-        // Mouse interaction
         if (mouse.x !== null) {
           const dx = mouse.x - this.x;
           const dy = mouse.y - this.y;
-          const dist = Math.sqrt(dx * dx + dy * dy);
+          const dist = Math.sqrt(dx*dx + dy*dy);
           if (dist < MOUSE_RADIUS) {
             const force = (MOUSE_RADIUS - dist) / MOUSE_RADIUS;
-            this.vx -= (dx / dist) * force * 0.02;
-            this.vy -= (dy / dist) * force * 0.02;
+            this.vx -= (dx/dist) * force * 0.02;
+            this.vy -= (dy/dist) * force * 0.02;
           }
         }
       }
       draw() {
         ctx.beginPath();
-        ctx.arc(this.x, this.y, this.r, 0, Math.PI * 2);
+        ctx.arc(this.x, this.y, this.r, 0, Math.PI*2);
         ctx.fillStyle = 'rgba(0, 212, 170, 0.5)';
         ctx.fill();
       }
@@ -724,18 +465,17 @@
 
     function animateParticles() {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
-      // Draw connections
       for (let i = 0; i < particles.length; i++) {
         for (let j = i + 1; j < particles.length; j++) {
           const dx = particles[i].x - particles[j].x;
           const dy = particles[i].y - particles[j].y;
-          const dist = Math.sqrt(dx * dx + dy * dy);
+          const dist = Math.sqrt(dx*dx + dy*dy);
           if (dist < CONNECTION_DIST) {
-            const alpha = (1 - dist / CONNECTION_DIST) * 0.15;
+            const alpha = (1 - dist/CONNECTION_DIST) * 0.15;
             ctx.beginPath();
             ctx.moveTo(particles[i].x, particles[i].y);
             ctx.lineTo(particles[j].x, particles[j].y);
-            ctx.strokeStyle = `rgba(0, 212, 170, ${alpha})`;
+            ctx.strokeStyle = 'rgba(0, 212, 170, '+alpha+')';
             ctx.lineWidth = 0.5;
             ctx.stroke();
           }
@@ -746,12 +486,12 @@
     }
     animateParticles();
 
-    // === TYPEWRITER EFFECT ===
+    // === TYPEWRITER ===
     const phrases = [
-      'Frontend Engineer.',
-      'UI Design Enthusiast.',
-      'Design Systems Builder.',
-      'Open Source Contributor.'
+      '前端开发者。',
+      'AI 智能体探索者。',
+      'AIGC 创作者。',
+      '独立游戏开发爱好者。'
     ];
     let phraseIdx = 0, charIdx = 0, deleting = false;
     const typedEl = document.getElementById('typed-text');
@@ -782,11 +522,10 @@
     setTimeout(typewrite, 1200);
 
     // === SCROLL REVEAL ===
-    const revealObserver = new IntersectionObserver((entries) => {
+    const revealObserver = new IntersectionObserver(entries => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
           entry.target.classList.add('visible');
-          // Animate skill bars when they come into view
           const fill = entry.target.querySelector('.skill-fill');
           if (fill) {
             const target = entry.target.dataset.skill;
@@ -810,7 +549,7 @@
       entries.forEach(entry => {
         if (entry.isIntersecting) {
           navLinks.forEach(l => l.classList.remove('active'));
-          const al = document.querySelector(`.nav-links a[href="#${entry.target.id}"]`);
+          const al = document.querySelector('.nav-links a[href="#'+entry.target.id+'"]');
           if (al) al.classList.add('active');
         }
       });
@@ -827,5 +566,3 @@
   </script>
 </body>
 </html>
-
-

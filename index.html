@@ -1,0 +1,206 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>个人简历 | Your Name</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #FAFAF8;
+      --fg: #1A1A1A;
+      --muted: #6B6B6B;
+      --accent: #D94F3B;
+      --border: #E8E8E4;
+      --card-bg: #FFFFFF;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--fg);
+      line-height: 1.7;
+      font-size: 16px;
+      min-height: 100vh;
+    }
+    a { color: var(--accent); text-decoration: none; transition: opacity 0.15s ease-out; }
+    a:hover { opacity: 0.75; }
+    a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+    .skip-link { position: absolute; left: -9999px; top: 0; background: var(--fg); color: #fff; padding: 8px 16px; z-index: 100; font-size: 14px; }
+    .skip-link:focus { left: 16px; }
+    .container { max-width: 72rem; margin: 0 auto; padding: 0 2rem; }
+    nav { display: flex; justify-content: space-between; align-items: center; padding: 1.5rem 0; border-bottom: 1px solid var(--border); }
+    .nav-brand { font-weight: 600; font-size: 0.95rem; letter-spacing: 0.02em; color: var(--fg); }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a { color: var(--muted); font-size: 0.9rem; font-weight: 500; }
+    .nav-links a.active, .nav-links a:hover { color: var(--fg); }
+    .hero { display: grid; grid-template-columns: 1fr auto; gap: 3rem; align-items: start; padding: 5rem 0 4rem; }
+    .hero-title { font-family: 'Playfair Display', Georgia, serif; font-weight: 900; font-size: clamp(2.5rem, 5vw, 4rem); line-height: 1.1; letter-spacing: -0.02em; margin-bottom: 1rem; }
+    .hero-subtitle { font-size: 1.15rem; color: var(--muted); max-width: 36rem; margin-bottom: 2rem; }
+    .hero-cta { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .avatar { width: 8rem; height: 8rem; border-radius: 50%; background: var(--accent); display: flex; align-items: center; justify-content: center; color: white; font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 700; flex-shrink: 0; border: 3px solid var(--border); }
+    .btn { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.75rem 1.5rem; font-size: 0.9rem; font-weight: 600; border-radius: 4px; border: none; cursor: pointer; transition: all 0.2s ease-out; min-height: 44px; font-family: inherit; }
+    .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-primary:hover { opacity: 0.9; }
+    .btn-secondary { background: transparent; color: var(--fg); border: 1px solid var(--border); }
+    .btn-secondary:hover { border-color: var(--fg); }
+    section { padding: 4rem 0; }
+    .section-title { font-family: 'Playfair Display', serif; font-size: 0.85rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; color: var(--accent); margin-bottom: 2.5rem; position: relative; padding-left: 1.5rem; }
+    .section-title::before { content: ''; position: absolute; left: 0; top: 50%; transform: translateY(-50%); width: 3px; height: 1.25rem; background: var(--accent); }
+    .exp-grid { display: grid; gap: 1.5rem; }
+    .exp-card { display: grid; grid-template-columns: 14rem 1fr; gap: 2rem; padding: 2rem; background: var(--card-bg); border: 1px solid var(--border); border-radius: 6px; transition: border-color 0.2s ease-out; }
+    .exp-card:hover { border-color: var(--accent); }
+    .exp-date { font-size: 0.85rem; color: var(--muted); font-weight: 500; padding-top: 0.15rem; }
+    .exp-header h3 { font-size: 1.1rem; font-weight: 600; margin-bottom: 0.25rem; }
+    .exp-company { color: var(--accent); font-weight: 500; font-size: 0.95rem; }
+    .exp-desc { color: var(--muted); font-size: 0.9rem; margin-top: 0.75rem; max-width: 32rem; }
+    .exp-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1rem; }
+    .badge { display: inline-block; padding: 0.25rem 0.75rem; font-size: 0.75rem; font-weight: 600; border-radius: 999px; background: #FFF4F2; color: var(--accent); letter-spacing: 0.02em; }
+    .skills-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr)); gap: 1.5rem; }
+    .skill-card { padding: 1.5rem; background: var(--card-bg); border: 1px solid var(--border); border-radius: 6px; transition: border-color 0.2s ease-out; }
+    .skill-card:hover { border-color: var(--accent); }
+    .skill-card h4 { font-size: 0.95rem; font-weight: 600; margin-bottom: 0.75rem; }
+    .skill-card p { font-size: 0.85rem; color: var(--muted); line-height: 1.6; }
+    .project-list { display: grid; gap: 2rem; }
+    .project-item { display: grid; grid-template-columns: 1fr 12rem; gap: 2rem; padding-bottom: 2rem; border-bottom: 1px solid var(--border); }
+    .project-item:last-child { border-bottom: none; padding-bottom: 0; }
+    .project-item h3 { font-size: 1.15rem; font-weight: 600; margin-bottom: 0.5rem; }
+    .project-item p { color: var(--muted); font-size: 0.9rem; max-width: 32rem; }
+    .project-meta { text-align: right; font-size: 0.85rem; color: var(--muted); }
+    .project-stars { display: flex; align-items: center; gap: 0.25rem; margin-bottom: 0.5rem; color: var(--fg); font-weight: 500; }
+    .contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 1.5rem; }
+    .contact-card { padding: 1.5rem; background: var(--card-bg); border: 1px solid var(--border); border-radius: 6px; }
+    .contact-card h4 { font-size: 0.85rem; color: var(--muted); font-weight: 500; margin-bottom: 0.5rem; }
+    .contact-card a { font-weight: 600; font-size: 0.95rem; }
+    footer { border-top: 1px solid var(--border); padding: 2rem 0; font-size: 0.8rem; color: var(--muted); }
+    hr { border: none; border-top: 1px solid var(--border); margin: 0; }
+    @media (max-width: 48rem) {
+      .hero { grid-template-columns: 1fr; padding: 3rem 0 2rem; }
+      .avatar { width: 6rem; height: 6rem; font-size: 1.5rem; }
+      .exp-card { grid-template-columns: 1fr; gap: 0.75rem; }
+      .project-item { grid-template-columns: 1fr; }
+      .project-meta { text-align: left; }
+      .nav-links { gap: 1rem; }
+      .nav-links a { font-size: 0.8rem; }
+    }
+    @media print {
+      body { background: #fff; }
+      .hero { padding: 2rem 0; }
+      .exp-card, .skill-card, .contact-card { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <div class="container">
+    <nav aria-label="Main navigation">
+      <span class="nav-brand">Your Name</span>
+      <ul class="nav-links">
+        <li><a href="#about" class="active">About</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <header id="about" class="hero">
+      <div>
+        <h1 class="hero-title">Hello, I am Your Name</h1>
+        <p class="hero-subtitle">A frontend engineer passionate about building elegant interfaces. Focused on React, TypeScript & design systems — making every pixel count.</p>
+        <div class="hero-cta">
+          <a href="#contact" class="btn btn-primary">Get in touch</a>
+          <a href="#experience" class="btn btn-secondary">View experience</a>
+        </div>
+      </div>
+      <div class="avatar" aria-hidden="true">YN</div>
+    </header>
+    <section id="experience">
+      <h2 class="section-title">Experience</h2>
+      <div class="exp-grid">
+        <article class="exp-card">
+          <time class="exp-date">2024 — Present</time>
+          <div>
+            <div class="exp-header"><h3>Senior Engineer</h3><span class="exp-company">TechCorp Inc.</span></div>
+            <p class="exp-desc">Leading the redesign of the core product UI and implementing the design system, improving team velocity by 40%. Driving accessibility standards with WCAG AA compliance.</p>
+            <div class="exp-tags"><span class="badge">React</span><span class="badge">TypeScript</span><span class="badge">Tailwind CSS</span></div>
+          </div>
+        </article>
+        <article class="exp-card">
+          <time class="exp-date">2021 — 2024</time>
+          <div>
+            <div class="exp-header"><h3>Frontend Developer</h3><span class="exp-company">WebStudio Co.</span></div>
+            <p class="exp-desc">Owned the data visualization module using D3.js for complex dashboards. Led mobile-responsive strategy covering iOS and Android flagship devices.</p>
+            <div class="exp-tags"><span class="badge">Vue.js</span><span class="badge">D3.js</span><span class="badge">SASS</span></div>
+          </div>
+        </article>
+      </div>
+    </section>
+    <section id="projects">
+      <h2 class="section-title">Selected Projects</h2>
+      <div class="project-list">
+        <article class="project-item">
+          <div>
+            <h3>Design Collaboration Platform</h3>
+            <p>Real-time collaboration tool for designers and developers, supporting Figma plugin integration, component library sync, and automated handoff pipelines. Serving 5,000+ active users.</p>
+          </div>
+          <div class="project-meta">
+            <div class="project-stars">&#9733; 1.2k</div>
+            <span>React · Node.js · WebSocket</span>
+          </div>
+        </article>
+        <article class="project-item">
+          <div>
+            <h3>Open Source UI Component Library</h3>
+            <p>Lightweight, composable React component library with 30+ production-ready components. Built-in dark theme, accessibility support, and complete TypeScript types.</p>
+          </div>
+          <div class="project-meta">
+            <div class="project-stars">&#9733; 860</div>
+            <span>TypeScript · Storybook · Vitest</span>
+          </div>
+        </article>
+      </div>
+    </section>
+    <section id="skills">
+      <h2 class="section-title">Capabilities</h2>
+      <div class="skills-grid">
+        <div class="skill-card"><h4>Frontend Frameworks</h4><p>React, Vue 3, Next.js, Svelte — choosing the right tool for the job</p></div>
+        <div class="skill-card"><h4>Styling & Motion</h4><p>Tailwind CSS, CSS Modules, Framer Motion, GSAP — restrained, intentional interaction design</p></div>
+        <div class="skill-card"><h4>Engineering</h4><p>Webpack, Vite, ESLint, Prettier, GitHub Actions — automated pipelines</p></div>
+        <div class="skill-card"><h4>A11y & Performance</h4><p>Lighthouse, Core Web Vitals, WCAG 2.2 — designed for everyone</p></div>
+      </div>
+    </section>
+    <section id="contact">
+      <h2 class="section-title">Contact</h2>
+      <div class="contact-grid">
+        <div class="contact-card"><h4>Email</h4><a href="mailto:hello@example.com">hello@example.com</a></div>
+        <div class="contact-card"><h4>GitHub</h4><a href="https://github.com/yourname" target="_blank" rel="noopener noreferrer">github.com/yourname</a></div>
+        <div class="contact-card"><h4>Resume</h4><a href="#" target="_blank" rel="noopener noreferrer">Download PDF</a></div>
+      </div>
+    </section>
+    <footer><p>&#169; 2026 Your Name. Built with restraint and intention.</p></footer>
+  </div>
+  <script>
+    document.querySelectorAll('a[href^="#"]').forEach(link => {
+      link.addEventListener('click', e => {
+        const target = document.querySelector(link.getAttribute('href'));
+        if (target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+      });
+    });
+    const sections = document.querySelectorAll('section[id], header[id]');
+    const navLinks = document.querySelectorAll('.nav-links a');
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          navLinks.forEach(l => l.classList.remove('active'));
+          const activeLink = document.querySelector(`.nav-links a[href="#${entry.target.id}"]`);
+          if (activeLink) activeLink.classList.add('active');
+        }
+      });
+    }, { rootMargin: '-40% 0px -55% 0px' });
+    sections.forEach(s => observer.observe(s));
+  </script>
+</body>
+</html>
